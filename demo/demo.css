@@ -1,0 +1,9 @@
+.demo-bar {
+  display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; justify-content: center;
+  padding: calc(0.625rem + env(safe-area-inset-top)) 1.25rem 0.625rem;
+  font-size: 0.9375rem; line-height: 1.35; color: #fff; background: #000;
+}
+.demo-bar p { margin: 0; }
+.demo-bar a { font-weight: 700; }
+.demo-bar :focus-visible { outline-color: #fff; }
+@media print { .demo-bar { display: none; } }

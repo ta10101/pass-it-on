@@ -1,6 +1,7 @@
 target
 node_modules
 /ui/dist
+/demo/dist
 /src-tauri/gen/schemas
 *.dna
 *.happ
