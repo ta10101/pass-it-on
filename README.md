@@ -5,6 +5,8 @@ An app for things that travel between friends.
 A guitar, a book, a lucky coin. Whoever has it adds a bit to its story, then hands it to the next
 person. The whole screen turns the colour of whoever has it now.
 
+**[Try the demo in your browser](https://pass-it-on-demo.vercel.app)**. It has the real screens, with made-up friends.
+
 ![Four screens: the opening title, a group's objects, a guitar's story, and accepting a handover](docs/screens.png)
 
 <sub>Shown with sample stories.</sub>
@@ -102,6 +104,7 @@ can add to its story".
 | `dnas/` | The shared rules, the app's functions and their tests (Rust) |
 | `ui/` | The screens (Svelte) |
 | `src-tauri/` | The desktop and Android app around them (Tauri) |
+| `demo/` | The browser demo: the same screens with a pretend network and made-up friends |
 | `e2e/` | Tests that click through the real app |
 
 Run the tests inside the dev shell, after `npm run try` has built everything:
