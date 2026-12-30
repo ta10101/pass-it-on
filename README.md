@@ -117,3 +117,7 @@ npm run test:app  # two and three copies of the app, clicked through like a pers
   shows that the story split, and whoever added the object can take it back.
 - It proves that two people confirmed a handover, not that the real object moved.
 - Opening the desktop app twice makes the second copy close without a message.
+
+## Licence
+
+[MIT](LICENSE). You can use, change and share the code, as long as you keep the licence notice.
