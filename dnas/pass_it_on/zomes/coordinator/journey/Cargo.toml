@@ -1,0 +1,18 @@
+[package]
+name = "journey"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+hdk = { workspace = true }
+holochain_serialized_bytes = { workspace = true }
+journey_integrity = { workspace = true }
+serde = { workspace = true }
+
+[dev-dependencies]
+holochain_trace = { workspace = true }
+holochain = { workspace = true, features = ["encryption", "wasmer-sys-cranelift", "test_utils"] }
+tokio = { workspace = true }

@@ -1,0 +1,17 @@
+target
+node_modules
+/ui/dist
+/src-tauri/gen/schemas
+*.dna
+*.happ
+/try-data
+/.android-sdk
+
+# Never publish signing keys or local settings.
+*.jks
+*.keystore
+*.p12
+key.properties
+keystore.properties
+local.properties
+.env*

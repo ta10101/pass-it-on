@@ -1,0 +1,23 @@
+# Test only: the same rules, plus a module that writes records without the app's own checks.
+manifest_version: '0'
+name: pass_it_on
+integrity:
+  network_seed: null
+  properties: null
+  zomes:
+  - name: journey_integrity
+    hash: null
+    path: ../../../target/wasm32-unknown-unknown/release/journey_integrity.wasm
+    dependencies: null
+coordinator:
+  zomes:
+  - name: journey
+    hash: null
+    path: ../../../target/wasm32-unknown-unknown/release/journey.wasm
+    dependencies:
+    - name: journey_integrity
+  - name: cheat
+    hash: null
+    path: ../../../target/wasm32-unknown-unknown/release/cheat.wasm
+    dependencies:
+    - name: journey_integrity

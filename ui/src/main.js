@@ -1,0 +1,7 @@
+import "@fontsource-variable/anybody/wdth.css";
+import "@fontsource-variable/familjen-grotesk";
+import "./app.css";
+import { mount } from "svelte";
+import App from "./App.svelte";
+
+mount(App, { target: document.getElementById("app") });

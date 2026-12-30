@@ -1,0 +1,25 @@
+[workspace]
+members = ["dnas/*/zomes/coordinator/*", "dnas/*/zomes/integrity/*", "dnas/*/zomes/testing/*"]
+resolver = "2"
+
+[workspace.dependencies]
+hdi = "=0.8.2"
+hdk = "=0.7.2"
+holochain = { version = "=0.7.2", default-features = false }
+holochain_serialized_bytes = "*"
+holochain_trace = "0.7"
+serde = "1.0"
+serde_bytes = "0.11"
+tokio = "1.49"
+journey_integrity = { path = "dnas/pass_it_on/zomes/integrity/journey" }
+
+[profile.release]
+opt-level = "z"
+
+# Tests run a real Holochain inside the test process: keep it fast, and keep builds small on disk.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false

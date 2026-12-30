@@ -1,0 +1,19 @@
+manifest_version: '0'
+name: pass_it_on
+description: Pass an object around a group and keep its story.
+roles:
+- name: group
+  provisioning:
+    strategy: create
+    deferred: false
+  dna:
+    path: ../dnas/pass_it_on/workdir/pass_it_on.dna
+    modifiers:
+      network_seed: null
+      properties: null
+    installed_hash: null
+    # Each group is its own private network, made as a copy of this one.
+    clone_limit: 100
+allow_deferred_memproofs: false
+bootstrap_url: null
+relay_url: null

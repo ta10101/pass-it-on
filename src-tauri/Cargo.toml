@@ -1,0 +1,38 @@
+[package]
+name = "pass-it-on"
+version = "0.1.0"
+description = "Pass an object around a group and keep its story"
+edition = "2021"
+publish = false
+
+[lib]
+name = "pass_it_on_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-log = "2"
+log = "0.4"
+anyhow = "1"
+getrandom = "0.3"
+# After v0.2.0: the first version that starts on Android and is built for Holochain 0.7.2.
+tauri-plugin-holochain = { git = "https://github.com/holochain/runtime-tauri", rev = "80c27fbf72851d9cdc0e4714f1bd4f4b20f20e75" }
+# default-features = false keeps the choice of WebAssembly engine to the plugin.
+holochain = { version = "=0.7.2", default-features = false, features = ["encryption", "schema"] }
+
+# Unoptimised, Holochain takes ~20 s to start. Without debug info the Android build stays small
+# enough to install.
+[profile.dev.package."*"]
+opt-level = 3
+debug = false
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1
+
+# Separate from the rules' workspace, which builds for WebAssembly.
+[workspace]
